@@ -21,6 +21,18 @@ echo -e "$NC"
 
 echo -e "$YELLOW"
 echo "-----------------------------------------------"
+echo "----------------  clear trash  ----------------"
+echo -e "$NC"
+if command -v ktrash6 >/dev/null 2>&1; then
+  ktrash6 --empty
+else
+  echo -e "${YELLOW}ktrash6 command does not exist${NC}"
+fi
+sudo rm -rf /root/.local/share/Trash/*
+echo ""
+
+echo -e "$YELLOW"
+echo "-----------------------------------------------"
 echo "--------  KDE crash directory cleanup  --------"
 echo -e "$NC"
 if [ -d "$KDECRASHDIR" ]; then
