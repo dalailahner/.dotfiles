@@ -102,7 +102,7 @@ if ping -q -4 -c 3 "$backupMachineIP" &> /dev/null; then
         sudo mount -t ntfs-3g -o uid=1000,gid=1000 --uuid "$MEDIA_DRIVE_UUID" "/run/media/$user/$MEDIA_DRIVE_UUID"
 
         if mountpoint "/run/media/$user/$MEDIA_DRIVE_UUID" &> /dev/null; then
-        
+
           homeDirBackup "$user"
 
         else
