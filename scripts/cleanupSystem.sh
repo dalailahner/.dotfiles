@@ -5,6 +5,8 @@ RED='\033[31m'
 GREEN='\033[0;32m'
 NC='\033[0m' # No Color
 
+SCRIPT_DIR="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
+
 if command -v rg >/dev/null 2>&1; then
     GREP_CMD="rg"
 else
@@ -44,6 +46,17 @@ if [ -d "$KDECRASHDIR" ]; then
   fi
 else
   echo -e "${YELLOW}Directory does not exist: ${RED}${KDECRASHDIR}${NC}"
+fi
+echo ""
+
+echo -e "$YELLOW"
+echo "-----------------------------------------------"
+echo "--------  remove empty Steam folders  ---------"
+echo -e "$NC"
+if [ -f "$SCRIPT_DIR/removeEmptySteamFolders.sh" ]; then
+  "$SCRIPT_DIR/removeEmptySteamFolders.sh"
+else
+  echo -e "${YELLOW}removeEmptySteamFolders.sh not found${NC}"
 fi
 echo ""
 

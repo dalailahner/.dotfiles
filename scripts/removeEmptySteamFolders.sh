@@ -14,7 +14,8 @@ FOLDERS=(
   '.mbwarband'
   '.paradoxinteractive'
   '.paradoxlauncher'
-  '.preyZomboid'
+  '.prey'
+  'Zomboid'
   '.local/share/3909/PapersPlease'
   '.local/share/3909'
   '.local/share/aspyr-media'
@@ -43,7 +44,7 @@ for FOLDER in "${FOLDERS[@]}"; do
     if [ "$(ls -A "$HOME/$FOLDER")" ]; then
       echo "Directory '$FOLDER' is not empty."
     else
-      rm -r "$HOME/$FOLDER"
+      rm -r "${HOME:?}/$FOLDER"
     fi
   else
     echo "Directory '$FOLDER' does not exist."
