@@ -24,8 +24,11 @@ https://master.dev/blog/feed/
 # Bramus Blog (Original Content Only)
 https://www.bram.us/category/original-content/feed/
 
-# Evil Martians Blog
-https://evilmartians.com/chronicles.atom
+# joshwcomeau Blog
+https://www.joshwcomeau.com/rss.xml
+
+# Ahmad Shadeed Blog
+https://ishadeed.com/feed.xml
 
 # David Bushell Blog
 https://dbushell.com/rss.xml
@@ -60,8 +63,8 @@ https://thomasorus.com/feed.xml
 # Frank Chimero Blog
 https://frankchimero.com/feed.xml
 
-# joshwcomeau Blog
-https://www.joshwcomeau.com/rss.xml
-
 # Temani Afif Blog
 https://css-articles.com/feed.xml
+
+# Evil Martians Blog
+https://evilmartians.com/chronicles.atom
