@@ -12,7 +12,7 @@
   "modules": [
     {
       "type": "terminalsize",
-      "format": "lua:terminal = ...; cols = terminal.columns; table_keys_max_length = 13; table_values_max_length = math.floor(cols / 2) - table_keys_max_length - 2; borderStyle = string.format('\u001b[31m\u001b[%sC│\u001b[%sD\u001b[0m', table_values_max_length, table_values_max_length)"
+      "format": "lua:terminal = ...; cols = terminal.columns; table_keys_max_length = 13; table_values_max_length = math.floor(cols / 2) - table_keys_max_length - 2; borderStyle = string.format('\u001b[31m\u001b[%sC│\u001b[%sD\u001b[0m', table_values_max_length, table_values_max_length); borderStyleNoDivider = string.format('\u001b[31m│\u001b[%sC│\u001b[%sD\u001b[0m', (table_keys_max_length + 1 + table_values_max_length), (table_keys_max_length + 1 + table_values_max_length))"
     },
     {
       "type": "title",
@@ -148,13 +148,13 @@
     },
     {
       "type": "custom",
-      "format": "lua:local fillerSpaces = string.rep(' ', math.floor(cols / 2) - 50); return string.format('\u001b[31m│\u001b[40m  \u001b[41m  \u001b[42m  \u001b[43m  \u001b[44m  \u001b[45m  \u001b[46m  \u001b[47m  \u001b[0m \u001b[31mTerminal img by 雨様 (@Yu_Yang6)%s│\u001b[0m', fillerSpaces)"
+      "format": "lua:return string.format('%s\u001b[40m  \u001b[41m  \u001b[42m  \u001b[43m  \u001b[44m  \u001b[45m  \u001b[46m  \u001b[47m  \u001b[0m \u001b[31mTerminal img by 雨様 (@Yu_Yang6)\u001b[0m', borderStyleNoDivider)"
     },
     {
       "type": "command",
       "key": " ",
       "text": "echo -n $WALLPAPER_ARTIST",
-      "format": "lua:local command = ...; local wallpaper_artist = command.result; local fillerSpaces = string.rep(' ', math.floor(cols / 2) - 39 - #wallpaper_artist); return string.format('\u001b[31m│\u001b[100m  \u001b[101m  \u001b[102m  \u001b[103m  \u001b[104m  \u001b[105m  \u001b[106m  \u001b[107m  \u001b[0m \u001b[31mDesktop Wallpaper by %s%s│\u001b[0m', wallpaper_artist, fillerSpaces)"
+      "format": "lua:local command = ...; local wallpaper_artist = command.result; return string.format('%s\u001b[100m  \u001b[101m  \u001b[102m  \u001b[103m  \u001b[104m  \u001b[105m  \u001b[106m  \u001b[107m  \u001b[0m \u001b[31mDesktop Wallpaper by %s\u001b[0m', borderStyleNoDivider, wallpaper_artist)"
     },
     {
       "type": "custom",
