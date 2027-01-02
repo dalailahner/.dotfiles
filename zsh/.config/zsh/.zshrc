@@ -18,28 +18,49 @@ else
   export STARSHIP_CONFIG="$HOME/.config/starship/starship_mini.toml"
 fi
 
+
 ## COMPLETIONS
+if [[ -f /usr/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh ]]; then
+  zstyle ':autocomplete:*' delay 0.1
+  source /usr/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 
-# commented out because zsh-autocomplete runs it already
-# autoload -Uz compinit && compinit -d ~/.cache/zsh/.zcompdump
-# zstyle ':completion:*' completer _expand _complete _ignored _correct _approximate
+  # Workaround for zsh-autocomplete SIGHUP / unsetparam_pm segfault (GitHub issue #902)
+  _patch_autocomplete_async() {
+    zmodload -F zsh/parameter +p:functions
+    setopt localoptions extendedglob
+    local pat='[$]hooks\[@\][[:space:]]#[(][)][[:space:]]#[{][[:space:]]#:[[:space:];]#[}]'
+    local repl='builtin unfunction $hooks[@] 2>/dev/null'
+    local fn found=0
+    for fn in .autocomplete:async:start:inner .autocomplete:async:start; do
+      if (( $+functions[$fn] )); then
+        found=1
+        if [[ $functions[$fn] == *${~pat}* ]]; then
+          functions[$fn]=${functions[$fn]//${~pat}/$repl}
+        fi
+      fi
+    done
+    if (( found )) || [[ $1 != init ]]; then
+      autoload -Uz add-zsh-hook
+      add-zsh-hook -d precmd _patch_autocomplete_async 2>/dev/null
+      unfunction _patch_autocomplete_async 2>/dev/null
+      return 0
+    fi
+    return 1
+  }
+  if ! _patch_autocomplete_async init; then
+    autoload -Uz add-zsh-hook
+    add-zsh-hook precmd _patch_autocomplete_async
+  fi
+fi
 
-
-# other
+zstyle ':completion:*:warnings' format ''
 zstyle ':completion:*' file-sort name
-zstyle ':completion:*' format 'Suggesting: %d'
-zstyle ':completion:*' group-name ''
 zstyle ':completion:*' ignore-parents parent ..
-zstyle ':completion:*' insert-unambiguous true
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
-zstyle ':completion:*' list-prompt %SAt %p: Hit TAB for more, or the character to insert%s
 zstyle ':completion:*' list-suffixes true
 zstyle ':completion:*' matcher-list '+m:{[:lower:][:upper:]}={[:upper:][:lower:]}' '+r:|[._-]=* r:|=*' 'l:|=* r:|=*'
-zstyle ':completion:*' menu select=1
 zstyle ':completion:*' original false
 zstyle ':completion:*' preserve-prefix '//[^/]##/'
-zstyle ':completion:*' select-prompt %SScrolling active: current selection at %p%s
-zstyle ':completion:*' verbose true
 zstyle :compinstall filename "$ZDOTDIR/.zshrc"
 
 
@@ -87,8 +108,6 @@ key[Control-Right]="${terminfo[kRIT5]}"
 [[ -n "${key[Insert]}"        ]] && bindkey -- "${key[Insert]}"        overwrite-mode
 [[ -n "${key[Backspace]}"     ]] && bindkey -- "${key[Backspace]}"     backward-delete-char
 [[ -n "${key[Delete]}"        ]] && bindkey -- "${key[Delete]}"        delete-char
-[[ -n "${key[Up]}"            ]] && bindkey -- "${key[Up]}"            up-line-or-history
-[[ -n "${key[Down]}"          ]] && bindkey -- "${key[Down]}"          down-line-or-history
 [[ -n "${key[Left]}"          ]] && bindkey -- "${key[Left]}"          backward-char
 [[ -n "${key[Right]}"         ]] && bindkey -- "${key[Right]}"         forward-char
 [[ -n "${key[PageUp]}"        ]] && bindkey -- "${key[PageUp]}"        beginning-of-buffer-or-history
@@ -111,10 +130,6 @@ fi
 ## PLUGINS & TOOLS
 autoload -Uz zmv
 
-zstyle ':autocomplete:*' delay 0.1
-[[ -f /usr/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh ]] && source /usr/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
-zstyle ':completion:*:warnings' format ''
-
 ZSH_AUTOSUGGEST_STRATEGY=(history)
 [[ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
@@ -129,7 +144,7 @@ eval "$(starship init zsh)"
 eval "$(mcfly init zsh)"
 
 # gpg keys for git
-export GPG_TTY=$(tty)
+export GPG_TTY=$TTY
 
 # yazi
 function y() {
@@ -199,7 +214,7 @@ alias ls='eza'
 # cleanup script
 alias cleanup="$HOME/.dotfiles/scripts/cleanupSystem.sh"
 # run background process (also works for firejail sandboxes)
-runbg() {
+function runbg() {
   {
     "$@" > /dev/null 2>&1 &
   } &
