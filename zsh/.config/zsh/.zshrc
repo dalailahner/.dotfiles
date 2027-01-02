@@ -2,9 +2,9 @@
 
 
 ## ENVIRONMENT VARIABLES
-if (( $+commands[fresh] )); then
-  export EDITOR="fresh"
-  export VISUAL="fresh"
+if (( $+commands[ttt] )); then
+  export EDITOR="ttt"
+  export VISUAL="ttt"
 else
   export EDITOR="nano"
   export VISUAL="nano"
